@@ -1,0 +1,75 @@
+# Released versions
+
+The manifests in this repository name only the **latest** version of each product, because that is
+what uqomm Config and the test bench compare against. This file lists every released version and
+which versions go together. It is not read by any app; `_config.yml` keeps it out of the site.
+
+A version is released when its tag exists in the product's repository. The commit is the one the
+device reports.
+
+## Versions that go together
+
+| Date | VLAD25 firmware | uqomm Suite | Gateway 2LoRa VHF firmware | What it is for |
+| --- | --- | --- | --- | --- |
+| 01-Dec-2026 | **1.1.1** (`d6dc48a`) | **2.12.1** | **1.2.1** (`a2831ab`) | Units in the field that stay on the 1.1 line and need the diagnostic link outside 148–157 / 164–180 MHz (for example 158 MHz downlink). Suite and VLAD25 tested together on a board; the link over LoRa to the gateway not tested yet |
+| 23-Sep-2026 | 1.1.0 (`5aa64a4`) | 2.7.0 | field firmware before 1.2.0 | First delivery to operations |
+
+## Diagnostic link band (VLAD25 TUNNEL radio)
+
+| | Downlink | Uplink |
+| --- | --- | --- |
+| VLAD25 1.1.0, 1.6.x, 1.7.0 | 148–157 MHz | 164–180 MHz |
+| VLAD25 1.1.1 | 145–160 MHz | 164–185 MHz |
+| Gateway 2LoRa VHF 1.2.0 and later | 145–160 MHz | 170–185 MHz |
+| uqomm Suite 2.12.1 | 145–160 MHz | 164–185 MHz |
+
+**Do not update a 1.1.1 unit configured outside 148–157 / 164–180 MHz to 1.6.x or 1.7.0.** At boot
+those versions find the stored frequency out of their band and replace it with the default, without
+an error, and the unit loses its link to the gateway. The `vlad25` manifest still names 1.6.0, so
+uqomm Config offers 1.6.0 to a 1.1.1 unit. The plan is a 1.6.2 with the same band, then the 1.7.x
+line with the band taken from `fw-common`, shared with the gateway.
+
+## VLAD25 firmware (`fw-vlad`, tags `vlad25-v*`)
+
+| Version | Date | Commit | Note |
+| --- | --- | --- | --- |
+| 1.1.1 | 01-Dec-2026 | `d6dc48a` | 1.1.0 with the wider TUNNEL band. Branch `release/1.1.x` |
+| 1.6.1 | 25-Nov-2026 | `3414f40` | 1.6.0 with REVERSE/CONVENCIONAL driven by DAC. Branch `release/1.6.x` |
+| 1.7.0 | 20-Nov-2026 | `a2629c2` | BLE/WiFi module version and update over USB; the factory version |
+| 1.6.0 | 29-Oct-2026 | `742aa66` | In the `vlad25`, `vlad-25` and `vlad-25.1` manifests |
+| 1.5.0 | 09-Oct-2026 | `cef3d89` | Also tagged `vlad25-v1.5.0-ops3` |
+| 1.4.0 | 09-Oct-2026 | `9ed619d` | |
+| 1.3.1 | 08-Oct-2026 | `8e0fba9` | |
+| 1.3.0 | 07-Oct-2026 | `6564283` | |
+| 1.2.6 | 06-Oct-2026 | `081ea86` | |
+| 1.2.5 | 06-Oct-2026 | `20ea962` | |
+| 1.2.4 | 24-Sep-2026 | `072bd76` | |
+| 1.1.0 | 23-Sep-2026 | `5aa64a4` | Tag `vlad25-v1.1.0-ops1` |
+
+## Gateway 2LoRa VHF firmware (`fw-gateway2lora`, tags `gateway-v*-vhf`)
+
+| Version | Date | Commit | Note |
+| --- | --- | --- | --- |
+| 1.2.1 | 25-Nov-2026 | `a2831ab` | In the `gateway-vhf` manifest. RX restart counter fix |
+| 1.2.0 | 25-Nov-2026 | `1a1884e` | |
+
+## uqomm Suite (`sw-vlad-dac-tools`, tags `v*`)
+
+Windows only, not published here.
+
+| Version | Date | Note |
+| --- | --- | --- |
+| 2.12.1 | 01-Dec-2026 | 2.12.0 with the VLAD25 TUNNEL band of firmware 1.1.1 |
+| 2.12.0 | 25-Nov-2026 | Gateway 2LoRa tab for gateway firmware 1.2.0 |
+| 2.11.0 | 02-Nov-2026 | |
+| 2.10.0 | 19-Oct-2026 | |
+| 2.9.0 | 05-Oct-2026 | |
+| 2.8.0 | 24-Sep-2026 | |
+| 2.7.1 | 24-Sep-2026 | |
+| 2.7.0 | 23-Sep-2026 | Delivered with VLAD25 1.1.0 |
+
+## Rutherford (`fw-rutherford`)
+
+| Version | Commit | Note |
+| --- | --- | --- |
+| 0.2.0 | `b6feb57` | In the `rutherford` manifest |
