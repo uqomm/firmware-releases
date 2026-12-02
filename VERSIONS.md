@@ -4,15 +4,15 @@ The manifests in this repository name only the **latest** version of each produc
 what uqomm Config and the test bench compare against. This file lists every released version and
 which versions go together. It is not read by any app; `_config.yml` keeps it out of the site.
 
-A version is released when its tag exists in the product's repository. The commit is the one the
-device reports. There is no VLAD25 1.7: the work after the 1.6 line is unreleased, and its builds
+A version is released when it is in this repository's manifests. Before that it is a deliverable:
+the folder in Drive (`Software/01-Proyectos/<product>/Entregables`) is how it is shared for testing,
+and only after the test passes is it signed here. The commit is the one the device reports. There is no VLAD25 1.7: the work after the 1.6 line is unreleased, and its builds
 report 0.0.0 and their commit.
 
 ## Versions that go together
 
 | Date | VLAD25 firmware | uqomm Suite | Gateway 2LoRa VHF firmware | What it is for |
 | --- | --- | --- | --- | --- |
-| 02-Dec-2026 | **1.6.2** (`506b4de`) | **2.12.1** | **1.2.1** (`a2831ab`) | The 1.6 line with the band of 1.1.1: a 1.1.1 unit updates to it and keeps its frequencies. In the `vlad25`, `vlad-25` and `vlad-25.1` manifests. Link over LoRa tested against gateway 1.2.1 on 02-Dec-2026 |
 | 01-Dec-2026 | **1.1.1** (`d6dc48a`) | **2.12.1** | **1.2.1** (`a2831ab`) | Units in the field that stay on the 1.1 line and need the diagnostic link outside 148–157 / 164–180 MHz (for example 158 MHz downlink). Suite and VLAD25 tested together on a board; the link over LoRa to the gateway not tested yet |
 | 23-Sep-2026 | 1.1.0 (`5aa64a4`) | 2.7.0 | field firmware before 1.2.0 | First delivery to operations |
 
@@ -29,16 +29,16 @@ report 0.0.0 and their commit.
 1.6.1. At boot those versions find the stored frequency out of their band and replace it with the
 default, without an error, and the unit loses its link to the gateway. Measured on 01-Dec-2026: a
 1.1.1 unit at 158 MHz downlink updated to 1.6.1 came back at 149.5 MHz; updated to 1.6.2 it kept
-158 MHz. Since 02-Dec-2026 the manifests name 1.6.2, so uqomm Config offers 1.6.2.
+158 MHz. The manifests still name 1.6.0, so uqomm Config offers 1.6.0 to a 1.1.1 unit until 1.6.2 is released.
 
 ## VLAD25 firmware (`fw-vlad`, tags `vlad25-v*`)
 
 | Version | Date | Commit | Note |
 | --- | --- | --- | --- |
-| 1.6.2 | 01-Dec-2026 | `506b4de` | 1.6.1 with the TUNNEL band of 1.1.1. Branch `release/1.6.x`. In the `vlad25`, `vlad-25` and `vlad-25.1` manifests since 02-Dec-2026 |
+| 1.6.2 | 01-Dec-2026 | `506b4de` | 1.6.1 with the TUNNEL band of 1.1.1. Branch `release/1.6.x`. Deliverable under test (Germán), not in the manifests yet. Link over LoRa tested against gateway 1.2.1 on 02-Dec-2026 |
 | 1.1.1 | 01-Dec-2026 | `d6dc48a` | 1.1.0 with the wider TUNNEL band. Branch `release/1.1.x` |
 | 1.6.1 | 25-Nov-2026 | `3414f40` | 1.6.0 with REVERSE/CONVENCIONAL driven by DAC. Branch `release/1.6.x`. Not in production yet |
-| 1.6.0 | 29-Oct-2026 | `742aa66` | In the manifests until 02-Dec-2026 |
+| 1.6.0 | 29-Oct-2026 | `742aa66` | In the `vlad25`, `vlad-25` and `vlad-25.1` manifests |
 | 1.5.0 | 09-Oct-2026 | `cef3d89` | Also tagged `vlad25-v1.5.0-ops3` |
 | 1.4.0 | 09-Oct-2026 | `9ed619d` | |
 | 1.3.1 | 08-Oct-2026 | `8e0fba9` | |
