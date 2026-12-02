@@ -13,9 +13,14 @@ commit.
 **No VLAD25 version is in the manifests since 02-Dec-2026.** The 1.6.0 had been signed into them
 without being released, so uqomm Config 1.0.1 offered it and the test bench installed it. The
 `vlad25`, `vlad-25` and `vlad-25.1` folders come back with the first version that passes its test
-(1.6.2, under test). Until then Config shows no update, and the test bench skips the firmware
-install with a notice. A Config that already downloaded the 1.6.0 list keeps showing it from its
-own copy: removing the folders cannot reach it.
+(1.6.2, under test). Until then Config shows no update. A Config that already downloaded the 1.6.0
+list keeps showing it from its own copy: removing the folders cannot reach it.
+
+**The test bench installs 1.6.2 from `banco/` while Germán tests it.** `banco/vlad-25` and
+`banco/vlad-25.1` hold the same signed manifests Config would read, in a folder Config never opens.
+Only the `.202` reads it, because its `FIRMWARE_MANIFEST_BASES` lists `banco/` first. When 1.6.2 is
+released, its manifests go to the usual folders, `banco/` is deleted and the bench goes back to the
+public bases.
 
 ## Versions that go together
 
@@ -43,7 +48,7 @@ default, without an error, and the unit loses its link to the gateway. Measured 
 
 | Version | Date | Commit | Note |
 | --- | --- | --- | --- |
-| 1.6.2 | 01-Dec-2026 | `506b4de` | 1.6.1 with the TUNNEL band of 1.1.1. Branch `release/1.6.x`. Deliverable under test (Germán), not in the manifests yet. Link over LoRa tested against gateway 1.2.1 on 02-Dec-2026 |
+| 1.6.2 | 01-Dec-2026 | `506b4de` | 1.6.1 with the TUNNEL band of 1.1.1. Branch `release/1.6.x`. Deliverable under test (Germán), not in the manifests yet; signed in `banco/` for the test bench only. Link over LoRa tested against gateway 1.2.1 on 02-Dec-2026 |
 | 1.1.1 | 01-Dec-2026 | `d6dc48a` | 1.1.0 with the wider TUNNEL band. Branch `release/1.1.x` |
 | 1.6.1 | 25-Nov-2026 | `3414f40` | 1.6.0 with REVERSE/CONVENCIONAL driven by DAC. Branch `release/1.6.x`. Not to be used: replaced by 1.6.2 |
 | 1.6.0 | 29-Oct-2026 | `742aa66` | Not released. In the manifests from 05-Nov to 02-Dec-2026 by mistake |
