@@ -29,7 +29,8 @@ report 0.0.0 and their commit.
 1.6.1. At boot those versions find the stored frequency out of their band and replace it with the
 default, without an error, and the unit loses its link to the gateway. Measured on 01-Dec-2026: a
 1.1.1 unit at 158 MHz downlink updated to 1.6.1 came back at 149.5 MHz; updated to 1.6.2 it kept
-158 MHz. The manifests still name 1.6.0, so uqomm Config offers 1.6.0 to a 1.1.1 unit until 1.6.2 is released.
+158 MHz. The manifests still name 1.6.0, so uqomm Config offers 1.6.0 to a 1.1.1 unit until 1.6.2
+is released.
 
 ## VLAD25 firmware (`fw-vlad`, tags `vlad25-v*`)
 
