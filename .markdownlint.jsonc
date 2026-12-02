@@ -1,0 +1,14 @@
+// Convención de la documentación de este repo. La leen markdownlint (el del editor) y
+// markdownlint-cli2 (el del CI). Cambiar una regla acá es cambiar la convención, no silenciar un aviso.
+{
+  "default": true,
+  // Prosa a 100 columnas, como el código. Las tablas y los bloques de código no se cortan: un
+  // renglón de tabla partido deja de ser tabla, y una línea de código no se reformatea por estética.
+  "MD013": { "line_length": 100, "tables": false, "code_blocks": false, "headings": false },
+  // Tablas con espacio a los dos lados de cada `|`, también en la fila separadora: `| --- |`.
+  "MD060": { "style": "compact" },
+  // El CHANGELOG repite «### Fixed» en cada versión: lo que no puede repetirse es entre hermanos.
+  "MD024": { "siblings_only": true },
+  // El `title:` del frontmatter (lo usa la conversión del quickstart a PDF) no es un segundo `#`.
+  "MD025": { "front_matter_title": "" }
+}

@@ -31,12 +31,14 @@ One image can serve several revisions: then several folders name the same `sha25
 The format is `schema/manifest-1.json` (JSON Schema), also served at
 `https://downloads.uqomm.com/schema/manifest-1.json`. Three rules keep every reader working:
 
-1. Inside `"formato": 1` fields are only **added**, never renamed or removed, and a new field enters the
-   schema before any manifest carries it.
+1. Inside `"formato": 1` fields are only **added**, never renamed or removed, and a new field enters
+   the schema before any manifest carries it.
 2. Every reader **ignores fields it does not know**.
-3. A breaking change is `"formato": 2`, in **new** folders; the old folders stay while anything reads them.
+3. A breaking change is `"formato": 2`, in **new** folders; the old folders stay while anything
+   reads them.
 
-`tipo` is uppercase letters and digits (`VLAD`, `ULAD`, `VJB`); `rev` is dotted numbers (`25`, `25.1`, `2.3`).
+`tipo` is uppercase letters and digits (`VLAD`, `ULAD`, `VJB`); `rev` is dotted numbers (`25`,
+`25.1`, `2.3`).
 
 ## Where the apps read it
 
@@ -56,10 +58,11 @@ README out of the site. Brand fonts are in `fonts/` with their OFL licenses.
 
 ## Publishing a new version
 
-From `uqomm/fw-common`: `tools/publish_firmware.py --type VLAD --revs 25,25.1 --legacy ...` writes one
-`manifest.json` and its signature per folder with the private key (it never leaves the publisher's
-machine), checks the binary, the schema and the anti-rollback, and verifies the result. Commit and push here; GitHub Pages republishes in about a
-minute. Check both URLs above serve the new bytes.
+From `uqomm/fw-common`: `tools/publish_firmware.py --type VLAD --revs 25,25.1 --legacy ...` writes
+one `manifest.json` and its signature per folder with the private key (it never leaves the
+publisher's machine), checks the binary, the schema and the anti-rollback, and verifies the result.
+Commit and push here; GitHub Pages republishes in about a minute. Check both URLs above serve the
+new bytes.
 
 Public key (Ed25519, hex):
 `c8910eedd6fc741d6abbe655bde74ae8c3d989dc3699e35fafbd8bef240f4fa6`

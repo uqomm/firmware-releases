@@ -25,17 +25,18 @@ device reports.
 | Gateway 2LoRa VHF 1.2.0 and later | 145–160 MHz | 170–185 MHz |
 | uqomm Suite 2.12.1, uqomm Config 1.0.2 | 145–160 MHz | 164–185 MHz |
 
-**A 1.1.1 unit configured outside 148–157 / 164–180 MHz goes only to 1.6.2**, not to 1.6.0, 1.6.1 or 1.7.0.
-At boot those versions find the stored frequency out of their band and replace it with the default, without an
-error, and the unit loses its link to the gateway. Measured on 01-Dec-2026: a 1.1.1 unit at 158 MHz downlink
-updated to 1.6.1 came back at 149.5 MHz; updated to 1.6.2 it kept 158 MHz. The `vlad25` manifest still names
-1.6.0, so uqomm Config offers 1.6.0 to a 1.1.1 unit.
+**A 1.1.1 unit configured outside 148–157 / 164–180 MHz goes only to 1.6.2**, not to 1.6.0, 1.6.1
+or 1.7.0. At boot those versions find the stored frequency out of their band and replace it with the
+default, without an error, and the unit loses its link to the gateway. Measured on 01-Dec-2026: a
+1.1.1 unit at 158 MHz downlink updated to 1.6.1 came back at 149.5 MHz; updated to 1.6.2 it kept
+158 MHz. The `vlad25` manifest still names 1.6.0, so uqomm Config offers 1.6.0 to a 1.1.1 unit.
 
-A 1.1.1 or 1.6.2 unit can also go to **1.7.2**, which takes the band from `fw-common`. Measured on 02-Dec-2026:
-1.1.1 and 1.6.2 at 158/178 MHz updated to 1.7.1 kept both, and a 1.6.2 at 158/166 MHz updated to 1.7.2 kept
-158/166. **Do not deliver 1.7.1:** it resets an uplink stored between 164 and 170 MHz to 173.5 MHz, and a gateway
-older than 1.2.0 listens from 164 MHz, so a unit linked to one of those loses the link. 1.7.2 keeps that uplink and
-still refuses a new one below 170 MHz. The 1.6 line needs no equivalent: 1.6.2 already accepts 164–185 MHz.
+A 1.1.1 or 1.6.2 unit can also go to **1.7.2**, which takes the band from `fw-common`. Measured on
+02-Dec-2026: 1.1.1 and 1.6.2 at 158/178 MHz updated to 1.7.1 kept both, and a 1.6.2 at 158/166 MHz
+updated to 1.7.2 kept 158/166. **Do not deliver 1.7.1:** it resets an uplink stored between 164 and
+170 MHz to 173.5 MHz, and a gateway older than 1.2.0 listens from 164 MHz, so a unit linked to one
+of those loses the link. 1.7.2 keeps that uplink and still refuses a new one below 170 MHz. The 1.6
+line needs no equivalent: 1.6.2 already accepts 164–185 MHz.
 
 ## VLAD25 firmware (`fw-vlad`, tags `vlad25-v*`)
 
