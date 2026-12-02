@@ -20,20 +20,25 @@ device reports.
 | --- | --- | --- |
 | VLAD25 1.1.0, 1.6.0, 1.6.1, 1.7.0 | 148–157 MHz | 164–180 MHz |
 | VLAD25 1.1.1, 1.6.2 | 145–160 MHz | 164–185 MHz |
+| VLAD25 1.7.1 (from `fw-common`, same table as the gateway) | 145–160 MHz | 170–185 MHz |
 | Gateway 2LoRa VHF 1.2.0 and later | 145–160 MHz | 170–185 MHz |
-| uqomm Suite 2.12.1 | 145–160 MHz | 164–185 MHz |
+| uqomm Suite 2.12.1, uqomm Config 1.0.2 | 145–160 MHz | 164–185 MHz |
 
 **A 1.1.1 unit configured outside 148–157 / 164–180 MHz goes only to 1.6.2**, not to 1.6.0, 1.6.1 or 1.7.0.
 At boot those versions find the stored frequency out of their band and replace it with the default, without an
 error, and the unit loses its link to the gateway. Measured on 01-Dec-2026: a 1.1.1 unit at 158 MHz downlink
 updated to 1.6.1 came back at 149.5 MHz; updated to 1.6.2 it kept 158 MHz. The `vlad25` manifest still names
-1.6.0, so uqomm Config offers 1.6.0 to a 1.1.1 unit. The 1.7.x line will take the band from `fw-common`, shared
-with the gateway.
+1.6.0, so uqomm Config offers 1.6.0 to a 1.1.1 unit.
+
+A 1.1.1 or 1.6.2 unit can also go to **1.7.1**, which takes the band from `fw-common`. Measured on 02-Dec-2026:
+1.1.1 and 1.6.2 at 158/178 MHz updated to 1.7.1 kept both. An uplink stored between 164 and 170 MHz returns to
+173.5 MHz, where the gateway listens; the gateway does not listen below 170 MHz, so such a unit had no link anyway.
 
 ## VLAD25 firmware (`fw-vlad`, tags `vlad25-v*`)
 
 | Version | Date | Commit | Note |
 | --- | --- | --- | --- |
+| 1.7.1 | 02-Dec-2026 | `7cd3d66` | 1.7.0 with REVERSE/CONVENCIONAL by DAC (1.6.1) and the `fw-common` band. Not in production yet; not pushed until `fw-common` v1.21.0 is published |
 | 1.6.2 | 01-Dec-2026 | `506b4de` | 1.6.1 with the TUNNEL band of 1.1.1. Branch `release/1.6.x`. Not in production yet |
 | 1.1.1 | 01-Dec-2026 | `d6dc48a` | 1.1.0 with the wider TUNNEL band. Branch `release/1.1.x` |
 | 1.6.1 | 25-Nov-2026 | `3414f40` | 1.6.0 with REVERSE/CONVENCIONAL driven by DAC. Branch `release/1.6.x`. Not in production yet |
@@ -69,6 +74,15 @@ Windows only, not published here.
 | 2.8.0 | 24-Sep-2026 | |
 | 2.7.1 | 24-Sep-2026 | |
 | 2.7.0 | 23-Sep-2026 | Delivered with VLAD25 1.1.0 |
+
+## uqomm Config (`sw-vlad-dac-tools/config-cliente`, tags `config-v*`)
+
+Windows (Microsoft Store) and Android. Not published here.
+
+| Version | Date | Note |
+| --- | --- | --- |
+| 1.0.2 | 02-Dec-2026 | 1.0.1 with the VLAD25 TUNNEL band of firmware 1.1.1. Built, not sent to the Store yet |
+| 1.0.1 | 19-Nov-2026 | First version sent to the Microsoft Store |
 
 ## Rutherford (`fw-rutherford`)
 
