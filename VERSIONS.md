@@ -42,8 +42,8 @@ line needs no equivalent: 1.6.2 already accepts 164–185 MHz.
 
 | Version | Date | Commit | Note |
 | --- | --- | --- | --- |
-| 1.7.2 | 02-Dec-2026 | `7f5be37` | 1.7.1 that keeps an uplink stored at 164–170 MHz on update. Not in production yet; not pushed until `fw-common` v1.21.0 is published |
-| 1.7.1 | 02-Dec-2026 | `7cd3d66` | **Not delivered; use 1.7.2.** 1.7.0 with REVERSE/CONVENCIONAL by DAC (1.6.1) and the `fw-common` band. Not in production yet; not pushed until `fw-common` v1.21.0 is published |
+| 1.7.2 | 02-Dec-2026 | `7f5be37` | 1.7.1 that keeps an uplink stored at 164–170 MHz on update. Not in production yet |
+| 1.7.1 | 02-Dec-2026 | `7cd3d66` | **Not delivered; use 1.7.2.** 1.7.0 with REVERSE/CONVENCIONAL by DAC (1.6.1) and the `fw-common` band. Not in production yet |
 | 1.6.2 | 01-Dec-2026 | `506b4de` | 1.6.1 with the TUNNEL band of 1.1.1. Branch `release/1.6.x`. Not in production yet |
 | 1.1.1 | 01-Dec-2026 | `d6dc48a` | 1.1.0 with the wider TUNNEL band. Branch `release/1.1.x` |
 | 1.6.1 | 25-Nov-2026 | `3414f40` | 1.6.0 with REVERSE/CONVENCIONAL driven by DAC. Branch `release/1.6.x`. Not in production yet |
