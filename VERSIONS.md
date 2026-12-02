@@ -6,8 +6,9 @@ which versions go together. It is not read by any app; `_config.yml` keeps it ou
 
 A version is released when it is in this repository's manifests. Before that it is a deliverable:
 the folder in Drive (`Software/01-Proyectos/<product>/Entregables`) is how it is shared for testing,
-and only after the test passes is it signed here. The commit is the one the device reports. There is no VLAD25 1.7: the work after the 1.6 line is unreleased, and its builds
-report 0.0.0 and their commit.
+and only after the test passes is it signed here. The commit is the one the device reports. There
+is no VLAD25 1.7: the work after the 1.6 line is unreleased, and its builds report 0.0.0 and their
+commit.
 
 ## Versions that go together
 
