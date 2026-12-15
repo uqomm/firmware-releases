@@ -37,6 +37,7 @@ public bases.
 | VLAD25 1.1.1, 1.6.2 | 145–160 MHz | 164–185 MHz |
 | Gateway 2LoRa VHF 1.2.0 and later | 145–160 MHz | 170–185 MHz |
 | uqomm Suite 2.12.1, uqomm Config 1.0.2 | 145–160 MHz | 164–185 MHz |
+| uqomm Config 1.0.3 | 145–160 MHz | 170–185 MHz (a unit already at 164–169.99 MHz keeps it and can change its ID, but that radio is edited only from 170 MHz up) |
 
 **A 1.1.1 unit configured outside 148–157 / 164–180 MHz goes only to 1.6.2**, not to 1.6.0 or
 1.6.1. At boot those versions find the stored frequency out of their band and replace it with the
@@ -89,6 +90,7 @@ Windows (Microsoft Store) and Android. Not published here.
 
 | Version | Date | Note |
 | --- | --- | --- |
+| 1.0.3 | 07-Dec-2026 | Uplink from 170 MHz, as the filter and `fw-common` VhfBands; no firmware update notice. Windows `.exe` built 15-Dec-2026 for delivery in Drive (Entregables); not sent to the Store |
 | 1.0.2 | 02-Dec-2026 | 1.0.1 with the VLAD25 TUNNEL band of firmware 1.1.1. Built, not sent to the Store yet |
 | 1.0.1 | 19-Nov-2026 | First version sent to the Microsoft Store |
 
