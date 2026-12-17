@@ -68,6 +68,14 @@ default, without an error, and the unit loses its link to the gateway. Measured 
 | 1.2.1 | 25-Nov-2026 | `a2831ab` | In the `gateway-vhf` manifest. RX restart counter fix |
 | 1.2.0 | 25-Nov-2026 | `1a1884e` | |
 
+## Gateway CC firmware (`fw-gateway2lora`, tags `gateway-becker-v*`)
+
+The full image (bootloader + app) for a new board is in Drive, Releases › `gateway-becker-v<version>`.
+
+| Version | Date | Commit | Note |
+| --- | --- | --- | --- |
+| 1.5.1 | 07-Dec-2026 | `71e4423` | In `gatewaycc-1.0` since 17-Dec-2026. Pilot power set from the web survives a restart |
+
 ## uqomm Suite (`sw-vlad-dac-tools`, tags `v*`)
 
 Windows only, not published here.
