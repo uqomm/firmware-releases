@@ -76,6 +76,16 @@ The full image (bootloader + app) for a new board is in Drive, Releases › `gat
 | --- | --- | --- | --- |
 | 1.5.1 | 07-Dec-2026 | `71e4423` | In `gatewaycc-1.0` since 17-Dec-2026. Pilot power set from the web survives a restart |
 
+## Remote Diagnostic server (`sw-diagnosticoremoto`, tags `v*`)
+
+Docker images on the site's server, not published here. Each major version is its own line.
+
+| Version | Date | Commit | Note |
+| --- | --- | --- | --- |
+| 5.1.0 | 15-Dec-2026 | `7e17b89a` | **Stable**, branch `main`. Close of the Becker Varis compatibility project: its DVT ran with Gateway CC 1.5.1 (`fw-gateway2lora`, `docs/spec/compatibilidad-dvt-informe.md`) |
+| 4.4.4 | 11-Dec-2026 | `e0e986d2` | Latest of the v4 line, branch `release/v4.x.x` |
+| 3.3.0 | 11-Dec-2026 | `cdde1e45` | Latest of the v3 line, branch `release/v3` |
+
 ## uqomm Suite (`sw-vlad-dac-tools`, tags `v*`)
 
 Windows only, not published here.
