@@ -111,4 +111,5 @@ Windows (Microsoft Store) and Android. Not published here.
 
 | Version | Commit | Note |
 | --- | --- | --- |
-| 0.2.0 | `b6feb57` | In the `rutherford` manifest |
+| 0.3.0 | `3e8f311` | In the `rutherford` manifest. Without the external DHT22 of 0.2.2 (PF4 is the BMP280's I2C) |
+| 0.2.0 | `b6feb57` | Replaced by 0.3.0 |
