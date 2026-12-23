@@ -10,17 +10,13 @@ and only after the test passes is it signed here. The commit is the one the devi
 is no VLAD25 1.7: the work after the 1.6 line is unreleased, and its builds report 0.0.0 and their
 commit.
 
-**No VLAD25 version is in the manifests since 02-Dec-2026.** The 1.6.0 had been signed into them
-without being released, so uqomm Config 1.0.1 offered it and the test bench installed it. The
-`vlad25`, `vlad-25` and `vlad-25.1` folders come back with the first version that passes its test
-(1.6.2, under test). Until then Config shows no update. A Config that already downloaded the 1.6.0
-list keeps showing it from its own copy: removing the folders cannot reach it.
+**VLAD25 1.6.3 is in the manifests since 23-Dec-2026** (`vlad25`, `vlad-25` and `vlad-25.1`). Before
+that, no VLAD25 version was in them from 02-Dec-2026: the 1.6.0 had been signed without being
+released, so uqomm Config 1.0.1 offered it and the test bench installed it. uqomm Config 1.0.3 does
+not read the manifests; 1.0.2 and earlier do, and show a notice.
 
-**The test bench installs 1.6.2 from `banco/` while Germán tests it.** `banco/vlad-25` and
-`banco/vlad-25.1` hold the same signed manifests Config would read, in a folder Config never opens.
-Only the `.202` reads it, because its `FIRMWARE_MANIFEST_BASES` lists `banco/` first. When 1.6.2 is
-released, its manifests go to the usual folders, `banco/` is deleted and the bench goes back to the
-public bases.
+**`banco/` is gone.** It held the 1.6.2 for the test bench only, while it was under test. The bench
+reads the public folders, and installs a version only when its image is also in the cloud.
 
 ## Versions that go together
 
@@ -34,21 +30,22 @@ public bases.
 | | Downlink | Uplink |
 | --- | --- | --- |
 | VLAD25 1.1.0, 1.6.0, 1.6.1 | 148–157 MHz | 164–180 MHz |
-| VLAD25 1.1.1, 1.6.2 | 145–160 MHz | 164–185 MHz |
+| VLAD25 1.1.1, 1.6.2, 1.6.3 | 145–160 MHz | 164–185 MHz |
 | Gateway 2LoRa VHF 1.2.0 and later | 145–160 MHz | 170–185 MHz |
 | uqomm Suite 2.12.1, uqomm Config 1.0.2 | 145–160 MHz | 164–185 MHz |
 
-**A 1.1.1 unit configured outside 148–157 / 164–180 MHz goes only to 1.6.2**, not to 1.6.0 or
-1.6.1. At boot those versions find the stored frequency out of their band and replace it with the
-default, without an error, and the unit loses its link to the gateway. Measured on 01-Dec-2026: a
-1.1.1 unit at 158 MHz downlink updated to 1.6.1 came back at 149.5 MHz; updated to 1.6.2 it kept
-158 MHz.
+**A 1.1.1 unit configured outside 148–157 / 164–180 MHz goes only to 1.6.2 or later**, not to
+1.6.0 or 1.6.1. At boot those versions find the stored frequency out of their band and replace it
+with the default, without an error, and the unit loses its link to the gateway. Measured on
+01-Dec-2026: a 1.1.1 unit at 158 MHz downlink updated to 1.6.1 came back at 149.5 MHz; updated to
+1.6.2 it kept 158 MHz.
 
 ## VLAD25 firmware (`fw-vlad`, tags `vlad25-v*`)
 
 | Version | Date | Commit | Note |
 | --- | --- | --- | --- |
-| 1.6.2 | 01-Dec-2026 | `506b4de` | 1.6.1 with the TUNNEL band of 1.1.1. Branch `release/1.6.x`. Deliverable under test (Germán), not in the manifests yet; signed in `banco/` for the test bench only. Link over LoRa tested against gateway 1.2.1 on 02-Dec-2026 |
+| 1.6.3 | 21-Dec-2026 | `9ee51fb` | **In the manifests**, released 23-Dec-2026. 1.6.2 with one fix: health no longer reports the LoRa radios absent when their read fails. Branch `release/1.6.x`. Report DVT-2026-0003-VLAD25 |
+| 1.6.2 | 01-Dec-2026 | `506b4de` | 1.6.1 with the TUNNEL band of 1.1.1. Branch `release/1.6.x`. Tested (DVT), never released: replaced by 1.6.3. Link over LoRa tested against gateway 1.2.1 on 02-Dec-2026 |
 | 1.1.1 | 01-Dec-2026 | `d6dc48a` | 1.1.0 with the wider TUNNEL band. Branch `release/1.1.x` |
 | 1.6.1 | 25-Nov-2026 | `3414f40` | 1.6.0 with REVERSE/CONVENCIONAL driven by DAC. Branch `release/1.6.x`. Not to be used: replaced by 1.6.2 |
 | 1.6.0 | 29-Oct-2026 | `742aa66` | Not released. In the manifests from 05-Nov to 02-Dec-2026 by mistake |
