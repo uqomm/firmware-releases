@@ -68,6 +68,12 @@ with the default, without an error, and the unit loses its link to the gateway. 
 
 ## Gateway 2LoRa VHF firmware (`fw-gateway2lora`, tags `gateway-v*-vhf`)
 
+Same board as the older Gateway 2LoRa firmware (project `gateway-2lora`, 1.0 to 3.0.0, archived on
+21-Aug-2026). The numbering restarted with this firmware: **1.2.1 is newer than 3.0.0 and replaces
+it**. The internal page shows both as one product, the 3.0.0 line as its previous line. Open for
+I+D (January 2027): number the next release 4.0.0 so one board has one ascending line. 1.2.1 is not
+renamed: the device reports its version.
+
 | Version | Date | Commit | Note |
 | --- | --- | --- | --- |
 | 1.2.1 | 25-Nov-2026 | `a2831ab` | In the `gateway-vhf` manifest. RX restart counter fix |
@@ -136,7 +142,7 @@ not report its own version) or **none** (no commit could be tied to the image).
 | --- | --- | --- | --- | --- | --- | --- |
 | Head End | 1.4.8 | 13-Jul-2026 | `fw-headend` | `v1.4.8` | `11eac76`, measured | Built for rev4.2 boards. Eight images: the base and seven variants that shift the displayed TX power reading (−3 to +3 dB); the base is identical to the −2 dB one. Whether it applies to other board revisions is not established. A 1.4.9 exists on a branch, not tested on a board |
 | Gateway 1LoRa | 2.6.2 | 14-Apr-2026 | `fw-gateway1Lora` | `v2.6.2` | `19376ef`, probable | Reports «2.0.0» at boot |
-| Gateway 2LoRa (older line) | 3.0.0 | 07-Apr-2026 | `fw-gateway2lora` | `v3.0.0`, `v3.0.0-singleUart` | `d71e8e60`, probable | Two images by wiring (two UARTs or one). The current line is Gateway 2LoRa VHF, above. A tag `v3.0.1-singleUart` exists and was never in the official folder: open question for I+D |
+| Gateway 2LoRa, previous line of Gateway 2LoRa VHF | 3.0.0 | 07-Apr-2026 | `fw-gateway2lora` | `v3.0.0`, `v3.0.0-singleUart` | `d71e8e60`, probable | Two images by wiring (two UARTs or one). Replaced by Gateway 2LoRa VHF 1.2.1, above. A tag `v3.0.1-singleUart` exists and was never in the official folder: open question for I+D |
 | Gateway 2LoRa SmartRing | 1.1.1 | 20-Apr-2026 | `fw-gateway2lora` | `v1.1.1-smartring` | `18bb3fe9`, probable | `.elf` only. Has no command to report its version |
 | SmartRing receptor | 1.1.0 | 17-Apr-2026 | `fw-smartring` | — | none | The repository holds nothing after Nov-2025: the source of 1.1.0 is not in it |
 | SmartRing transmisor | 1.1.0 | 17-Apr-2026 | `fw-smartring` | — | none | Same as the receptor |
