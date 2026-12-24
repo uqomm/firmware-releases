@@ -10,6 +10,14 @@ and only after the test passes is it signed here. The commit is the one the devi
 is no VLAD25 1.7: the work after the 1.6 line is unreleased, and its builds report 0.0.0 and their
 commit.
 
+**Where the files are.** Since 23-Dec-2026 the released files of every product live in the shared
+drive «Versiones liberadas», folder `05-Liberados`, one subfolder per product. The internal page
+`http://192.168.60.101:18090/` (office network only) shows, per product, the current version, what
+changed, which file to use and the earlier versions; it is generated from the records in
+`sw-documentation` (`docs/proyectos/versiones-liberadas/registros/`) and refuses to build when a
+record disagrees with a manifest of this repository. This file and that page must say the same:
+a release updates both. Not on the page yet: Rutherford and the Remote Diagnostic server.
+
 **VLAD25 1.6.3 is in the manifests since 23-Dec-2026** (`vlad25`, `vlad-25` and `vlad-25.1`). Before
 that, no VLAD25 version was in them from 02-Dec-2026: the 1.6.0 had been signed without being
 released, so uqomm Config 1.0.1 offered it and the test bench installed it. uqomm Config 1.0.3 does
@@ -104,6 +112,7 @@ Windows (Microsoft Store) and Android. Not published here.
 
 | Version | Date | Note |
 | --- | --- | --- |
+| 1.0.3 | 07-Dec-2026 | Current (`f721548`). Writes the diagnostic uplink from 170 MHz (was 164) and retries once a save the device answers as not saved. Does not read the manifests and does not offer the update to VLAD25 1.6.3: use uqomm Suite |
 | 1.0.2 | 02-Dec-2026 | 1.0.1 with the VLAD25 TUNNEL band of firmware 1.1.1. Built, not sent to the Store yet |
 | 1.0.1 | 19-Nov-2026 | First version sent to the Microsoft Store |
 
@@ -113,3 +122,27 @@ Windows (Microsoft Store) and Android. Not published here.
 | --- | --- | --- |
 | 0.3.0 | `3e8f311` | In the `rutherford` manifest. Without the external DHT22 of 0.2.2 (PF4 is the BMP280's I2C) |
 | 0.2.0 | `b6feb57` | Replaced by 0.3.0 |
+
+## Firmware migrated from the file server (23-Dec-2026)
+
+Until 23-Dec-2026 the official images of these products were in the file server's
+`Comun/Firmware/stable`. They are now in `05-Liberados` with standard names. None has a manifest
+here: no app reads one for them, and no test report exists for any of these versions. The commit
+column says how the image was tied to the source: **measured** (the released file is in the
+repository, or matches it), **probable** (a tag with that version and date exists; the image does
+not report its own version) or **none** (no commit could be tied to the image).
+
+| Product | Version | Built | Repository | Tag | Commit | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| Head End | 1.4.8 | 13-Jul-2026 | `fw-headend` | `v1.4.8` | `11eac76`, measured | Built for rev4.2 boards. Eight images: the base and seven variants that shift the displayed TX power reading (−3 to +3 dB); the base is identical to the −2 dB one. Whether it applies to other board revisions is not established. A 1.4.9 exists on a branch, not tested on a board |
+| Gateway 1LoRa | 2.6.2 | 14-Apr-2026 | `fw-gateway1Lora` | `v2.6.2` | `19376ef`, probable | Reports «2.0.0» at boot |
+| Gateway 2LoRa (older line) | 3.0.0 | 07-Apr-2026 | `fw-gateway2lora` | `v3.0.0`, `v3.0.0-singleUart` | `d71e8e60`, probable | Two images by wiring (two UARTs or one). The current line is Gateway 2LoRa VHF, above. A tag `v3.0.1-singleUart` exists and was never in the official folder: open question for I+D |
+| Gateway 2LoRa SmartRing | 1.1.1 | 20-Apr-2026 | `fw-gateway2lora` | `v1.1.1-smartring` | `18bb3fe9`, probable | `.elf` only. Has no command to report its version |
+| SmartRing receptor | 1.1.0 | 17-Apr-2026 | `fw-smartring` | — | none | The repository holds nothing after Nov-2025: the source of 1.1.0 is not in it |
+| SmartRing transmisor | 1.1.0 | 17-Apr-2026 | `fw-smartring` | — | none | Same as the receptor |
+| Remote diagnostic board (blutu) | 2.17.3 | 07-Jan-2026 | `fw-diagnostico-remoto-vlad` | `v2.17.3` | `ead85a4`, probable | A 2.18.0 for UHF (09-Sep-2026) was delivered apart and is not in the official folder |
+| VLAD (older line, not VLAD25) | 1.3.3 | 12-Jun-2026 | `fw-vlad` (`vlad_vhf`) | `v1.3.3` | `13a0ec5`, probable | `.elf` only |
+| Hard reset | 0.1.0 | 11-Mar-2026 | `fw-hardReset` | `v0.1.0` | `8082ba2`, probable | `.elf` only. USB power-cut controller of the bench |
+| ULAD | 2024.1.19 (date) | 19-Jan-2024 | `fw-ulad` | — | none | The image does not say which board it is for: confirm with I+D before loading it on a Rev 24.1 board. Tags 2.2.5 to 2.4.0 exist in the repository and were never in the official folder |
+| RDSS slave | 2024.6.11 (date) | 11-Jun-2024 | `fw-diagnostico-remoto-vlad` | — | `a8680f4`, measured | Predecessor of the blutu board. The server copy has CRLF line endings, so its sha256 differs from the repository's |
+| DRS tone generator | 2023.2.7 (date) | 07-Feb-2023 | — | — | none | No source found in any repository; the board it is for is not known |
